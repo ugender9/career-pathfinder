@@ -1,7 +1,0 @@
-- [x] Copy Firebase key to project
-- [x] Update app.py to initialize Firebase
-- [x] Create function to fetch careers from Firestore
-- [x] Modify analyze_profile to use Firestore data
-- [x] Add seeding function if needed
-- [x] Seed careers to Firestore
-- [x] Test the integration
