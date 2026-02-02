@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Pathfinder: Your AI Career Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-wrapper">
+                <img src="{{ url_for('static', filename='icon.png') }}" alt="NextStep AI Logo">
+            </div>
+            <h1>NextStep AI</h1>
+            <p>Intelligence-driven career guidance powered by advanced analytics</p>
+        </header>
+
+        <main>
+            <section class="card input-section">
+                <h2>Your Profile</h2>
+                <form action="/recommend" method="POST">
+                    <div class="form-group">
+                        <label for="education">Education Level</label>
+                        <select name="education" id="education" required>
+                            <option value="" disabled selected>Select your education</option>
+                            <option value="High School" {% if form_data and form_data.education=='High School'
+                                %}selected{% endif %}>High School</option>
+                            <option value="Associate Degree" {% if form_data and form_data.education=='Associate Degree'
+                                %}selected{% endif %}>Associate Degree</option>
+                            <option value="Bachelor's Degree" {% if form_data and
+                                form_data.education=="Bachelor's Degree" %}selected{% endif %}>Bachelor's Degree
+                            </option>
+                            <option value="Master's Degree" {% if form_data and form_data.education=="Master's Degree"
+                                %}selected{% endif %}>Master's Degree</option>
+                            <option value="PhD" {% if form_data and form_data.education=='PhD' %}selected{% endif %}>PhD
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Key Skills (Comma separated)</label>
+                        <input type="text" name="skills" id="skills"
+                            placeholder="e.g., Python, Communication, Data Analysis"
+                            value="{{ form_data.skills if form_data else '' }}" required>
+                        <small>Enter your top technical or soft skills.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interests">Interests (Comma separated)</label>
+                        <input type="text" name="interests" id="interests"
+                            placeholder="e.g., Technology, Helping people, Art"
+                            value="{{ form_data.interests if form_data else '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="industry">Preferred Industry</label>
+                        <input type="text" name="industry" id="industry" placeholder="e.g., Tech, Healthcare, Finance"
+                            value="{{ form_data.industry if form_data else '' }}">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Find My Career</button>
+                </form>
+            </section>
+
+            {% if recommendations %}
+            <section class="results-section">
+                <h2>Recommended Careers</h2>
+                <div class="results-grid">
+                    {% for rec in recommendations %}
+                    <div class="card result-card">
+                        <div class="result-header">
+                            <h3>{{ rec.career }}</h3>
+                            <span class="confidence-badge">{{ rec.confidence }}% Match</span>
+                        </div>
+                        <p class="description">{{ rec.description }}</p>
+                        <div class="rationale">
+                            <strong>Why this fits:</strong>
+                            <p>{{ rec.reason }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% elif error %}
+            <section class="error-section">
+                <p class="error-message">Error: {{ error }}</p>
+            </section>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>&copy; 2026 NextStep Technologies • Empowering Career Decisions</p>
+        </footer>
+    </div>
+</body>
+
+</html>
